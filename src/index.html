@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>English Life | Plataforma</title>
+
+    <!-- FUENTE NUEVA (ELEGANTE Y GRANDE) -->
+   <!-- <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>English Life</h1>
+    <p>Academic Platform</p>
+</header>
+
+<main class="contenedor">
+
+    <!-- PANEL HORIZONTAL -->
+    <section class="panel-horizontal">
+
+        <div class="card">
+            <label>Category</label>
+            <select id="categoria" onchange="cargarNiveles()">
+                <option value="">Select</option>
+                <option value="basico">Basic</option>
+                <option value="intermedio">Intermediate</option>
+                <option value="avanzado">Advanced</option>
+                <option value="refuerzo">Reinforcement</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <label>Level</label>
+            <select id="nivel" onchange="resetVisor()">
+                <option value="">Select</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <label>Content</label>
+            <select id="tipo" onchange="mostrarContenido()">
+                <option value="">Select</option>
+                <option value="presentaciones">Presentations</option>
+                <option value="videos">Videos</option>
+            </select>
+        </div>
+
+    </section>
+
+    <!-- VISOR -->
+    <section class="visor fade-in">
+        <iframe id="visorContenido"></iframe>
+    </section>
+
+</main>
+
+<script>
+const niveles = {
+    basico: ["Basic 1", "Basic 2", "Basic 3", "Básico 4"],
+    intermedio: ["Intermediate 1", "Intermediate 2", "Intermediate 3"],
+    avanzado: ["Advanced 1", "Advanced 2"],
+    refuerzo: ["Reinforcement Basic", "Reinforcement Intermediate", "Reinforcement Advanced"]
+};
+
+// ESPACIO PARA TUS LINKS
+const drivePresentaciones = {
+    "Básico 1": "",
+    "Básico 2": "LINK_AQUI",
+    "Básico 3": "LINK_AQUI",
+    "Básico 4": "LINK_AQUI",
+    "Intermedio 1": "LINK_AQUI",
+    "Intermedio 2": "LINK_AQUI",
+    "Intermedio 3": "LINK_AQUI",
+    "Avanzado 1": "LINK_AQUI",
+    "Avanzado 2": "LINK_AQUI",
+    "Refuerzo Básico": "LINK_AQUI",
+    "Refuerzo Intermedio": "LINK_AQUI",
+    "Refuerzo Avanzado": "LINK_AQUI"
+};
+
+const videos = {
+    "Básico 1": "",
+    "Intermedio 1": "LINK_VIDEO",
+    "Refuerzo Básico": "LINK_VIDEO"
+};
+
+function cargarNiveles() {
+    const categoria = document.getElementById("categoria").value;
+    const nivel = document.getElementById("nivel");
+    nivel.innerHTML = '<option value="">Selecciona</option>';
+
+    if (categoria) {
+        niveles[categoria].forEach(n => {
+            nivel.innerHTML += `<option value="${n}">${n}</option>`;
+        });
+    }
+}
+
+ function resetVisor() {
+    document.getElementById("visorContenido").src = "";
+}
+
+function mostrarContenido() {
+    const nivel = document.getElementById("nivel").value;
+    const tipo = document.getElementById("tipo").value;
+    const visor = document.getElementById("visorContenido");
+
+    if (!nivel || !tipo) return;
+
+    visor.style.opacity = "0";
+
+    setTimeout(() => {
+        if (tipo === "presentaciones") {
+            visor.src = drivePresentaciones[nivel];
+        }
+
+        if (tipo === "videos") {
+            visor.src = videos[nivel];
+        }
+
+        visor.style.opacity = "1";
+
+        // SCROLL AUTOMÁTICO AL VISOR
+        visor.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 200);
+
+    if (tipo === "presentaciones") visor.src = drivePresentaciones[nivel];
+    if (tipo === "videos") visor.src = videos[nivel];
+}
+
+</script>
+
+</body>
+</html>
